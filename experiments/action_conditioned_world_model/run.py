@@ -36,6 +36,8 @@ def main():
     evaluate(vision, models, data, args.folder, device)
     from intervene import compare
     compare(models, data, args.folder, device)
+    from planning import plan
+    plan(models["action"], data, args.folder, device)
     if args.extra:
         from stochastic import PatchVAE, RSSM, diagnose, vae_loss, rssm_loss
         torch.manual_seed(args.seed)
