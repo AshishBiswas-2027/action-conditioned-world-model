@@ -33,6 +33,8 @@ def main():
 
     from evaluate import evaluate
     evaluate(vision, models, data, args.folder, device)
+    from intervene import compare
+    compare(models, data, args.folder, device)
 
 if __name__ == '__main__':
     main()
