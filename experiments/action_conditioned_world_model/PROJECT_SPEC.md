@@ -1,0 +1,1 @@
+Does action input improve open-loop pixel and position prediction? Compare identical GRUs with real vs constant action IDs and a last-frame baseline. Use a 5-frame prefix and 16 unseen frames. Select by validation only.
