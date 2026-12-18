@@ -31,5 +31,8 @@ def main():
                            args.epochs, device, args.seed)
 
 
+    from evaluate import evaluate
+    evaluate(vision, models, data, args.folder, device)
+
 if __name__ == '__main__':
     main()
