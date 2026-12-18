@@ -1,0 +1,36 @@
+ACTION-CONDITIONED WORLD MODEL
+
+Repository https://github.com/AshishBiswas-2027/action-conditioned-world-model
+Branch work, original commit 5ddc685264308442864bcf8af5e9910c22a14c8c
+Implementation snapshot f48391053c4f99acd8256f9cbf2dac7a30855be4
+See EXPERIMENT_LOG.md for intermediate references and measured budgets.
+
+Question
+Does action input improve visual forecasting on the same histories? In the seeded moving-disk simulation it did. Persistence ended 7.509 pixels away, masked GRUs 6.949 and 6.954, conditioned GRUs 0.586 and 0.660 on 200 test episodes. Holding history fixed and changing commands separated the conditioned predictions. The masked response was zero. Both models use only images and actions. Simulator state generates reference outcomes and evaluates control.
+
+Map and milestones
+1. setup.sh and requirements.txt reconstruct CPU dependencies.
+2. data.py generates 2,000 independent 20-transition episodes.
+3. vision.py learns 62 appearance features beside two visual moments.
+4. dynamics.py and train.py learn GRU displacements and restore checkpoints.
+5. evaluate.py compares three predictors over 16 horizons. See results/ and results/seed43/.
+6. intervene.py branches the same visual history left and right.
+7. stochastic.py probes conditional appearance VAE and Gaussian recurrent dynamics.
+8. planning.py performs random shooting with receding-horizon feedback.
+9. notebook.py embeds the pipeline in notebooks/kaggle.ipynb. CPU cells executed. Manual Kaggle GPU execution remains pending.
+run.py orchestrates the study. tests/ contains numerical and behavioral checks.
+
+Limits and negative evidence
+Plain to weighted image loss lowered foreground MSE from 0.04705 to 0.01362 at seed 42 but increased full-image MSE. No VAE appearance dimension cleared the activity threshold. RSSM step-16 center error was 1.544 and 1.582 pixels with only three training epochs. MPC succeeded on 18 and 21 of 32 goals. Random succeeded on zero. Single-object brightness, known boundaries, fixed appearance and provided commands limit the inference. Two training seeds on the same test set give no cross-domain guarantee.
+
+Reproduction
+From experiments/action_conditioned_world_model activate /workspace/world-model-venv/bin/activate with source. Run python -m pytest -q then python run.py --folder runs/seed42 --seed 42 --extra 3. Follow README.md for clean provisioning, second seed and Kaggle. Keep generated checkpoints local.
+
+Interview preparation
+Follow LEARNING_GUIDE.md and derive the equations in MATH.md. Explain the difference between position and velocity, foreground and global loss, teacher forcing and imagination, GRU gating, posterior and prior, KL collapse and terminal cost. Trace the first unknown frame without using future evidence.
+
+Research transition
+Like Dreamer, the controller uses imagined outcomes. It has no learned actor, critic or reward model. Compare a causal Transformer over image and action tokens at matched compute. A STORM-inspired stochastic Transformer could model uncertainty over longer histories. First vary object appearance, camera noise and occlusion, then test robot trajectories with calibrated controls. For VLA research ground language goals in visual targets, use dynamics to rank candidate actions and evaluate held-out instructions with safety limits. These are future experiments.
+
+Attribution
+Datawhale supplied the course and reference notebooks. Codex wrote the isolated experiment, tests and explanations and ran the CPU studies. No external GPU or user-run experiments have been represented as completed.

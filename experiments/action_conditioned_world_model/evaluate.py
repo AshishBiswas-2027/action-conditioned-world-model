@@ -37,7 +37,7 @@ def metrics(predicted, target):
 def save_rows(path, rows):
     """Write one dictionary per observation with explicit column names."""
     with open(path, "w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(stream, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
