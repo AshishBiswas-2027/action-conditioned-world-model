@@ -1,4 +1,5 @@
 """Seeded episodes. Only pixels and actions cross the training boundary."""
+
 import numpy as np
 import torch
 from torch.utils.data import TensorDataset
@@ -38,8 +39,8 @@ def generate(seed=42, count=2000):
     images = np.empty((count, 21, 32, 32, 3), np.uint8)
     images[:, 0] = render(states[:, 0])
     for t in range(20):
-        states[:, t+1] = step(states[:, t], actions[:, t])
-        images[:, t+1] = render(states[:, t+1])
+        states[:, t + 1] = step(states[:, t], actions[:, t])
+        images[:, t + 1] = render(states[:, t + 1])
     return images, actions, states
 
 

@@ -1,4 +1,5 @@
 """Train on actual visual histories. Imagine from predicted latents at test time."""
+
 import torch
 from torch import nn
 from vision import weighted_error
@@ -41,7 +42,7 @@ class Dynamics(nn.Module):
         previous = latent[:, -1:]
         future = [current]
         for t in range(known, actions.size(1)):
-            following, hidden = self(current, previous, actions[:, t:t+1], hidden)
+            following, hidden = self(current, previous, actions[:, t : t + 1], hidden)
             previous, current = current, following
             future.append(current)
         codes = torch.cat(future, 1)
